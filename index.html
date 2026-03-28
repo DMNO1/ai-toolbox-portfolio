@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI工具箱 — 让AI替你干活</title>
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --accent: #10b981;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+
+/* Hero */
+.hero { background:linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%); color:#fff; padding:80px 20px 60px; text-align:center; }
+.hero h1 { font-size:2.5rem; margin-bottom:16px; }
+.hero p { font-size:1.2rem; opacity:0.9; max-width:600px; margin:0 auto 32px; }
+.hero .cta { display:inline-block; background:#fff; color:var(--primary); padding:14px 32px; border-radius:8px; text-decoration:none; font-weight:600; font-size:1.1rem; transition:transform 0.2s; }
+.hero .cta:hover { transform:translateY(-2px); }
+
+/* Stats */
+.stats { display:flex; justify-content:center; gap:40px; padding:40px 20px; flex-wrap:wrap; }
+.stat { text-align:center; }
+.stat .num { font-size:2rem; font-weight:700; color:var(--primary); }
+.stat .label { color:var(--muted); font-size:0.9rem; }
+
+/* Products Grid */
+.products { max-width:1100px; margin:0 auto; padding:40px 20px; }
+.products h2 { text-align:center; font-size:1.8rem; margin-bottom:32px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:24px; }
+.card { background:var(--card); border-radius:12px; border:1px solid var(--border); padding:28px; transition:box-shadow 0.3s, transform 0.2s; }
+.card:hover { box-shadow:0 8px 30px rgba(0,0,0,0.08); transform:translateY(-3px); }
+.card .icon { font-size:2rem; margin-bottom:12px; }
+.card h3 { font-size:1.25rem; margin-bottom:8px; }
+.card p { color:var(--muted); font-size:0.95rem; margin-bottom:16px; }
+.card .tag { display:inline-block; background:#eff6ff; color:var(--primary); padding:4px 12px; border-radius:20px; font-size:0.8rem; margin-right:6px; margin-bottom:6px; }
+.card .price { font-weight:700; color:var(--accent); font-size:1.1rem; margin-top:12px; }
+.card a.demo { display:inline-block; margin-top:12px; color:var(--primary); text-decoration:none; font-weight:500; font-size:0.9rem; }
+.card a.demo:hover { text-decoration:underline; }
+
+/* Services */
+.services { max-width:1100px; margin:0 auto; padding:40px 20px; }
+.services h2 { text-align:center; font-size:1.8rem; margin-bottom:32px; }
+.svc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px; }
+.svc-card { background:var(--card); border-radius:12px; border:1px solid var(--border); padding:28px; }
+.svc-card h3 { font-size:1.2rem; margin-bottom:12px; }
+.svc-card ul { list-style:none; }
+.svc-card ul li { padding:6px 0; color:var(--muted); }
+.svc-card ul li::before { content:"✅ "; }
+.svc-card .price-range { font-weight:700; color:var(--accent); margin-top:16px; font-size:1.1rem; }
+
+/* Skill Bundles */
+.bundles { background:#f1f5f9; padding:60px 20px; }
+.bundles h2 { text-align:center; font-size:1.8rem; margin-bottom:12px; }
+.bundles .subtitle { text-align:center; color:var(--muted); margin-bottom:32px; }
+.bundle-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px; max-width:1100px; margin:0 auto; }
+.bundle-card { background:var(--card); border-radius:10px; padding:24px; text-align:center; border:1px solid var(--border); }
+.bundle-card .emoji { font-size:2.5rem; margin-bottom:12px; }
+.bundle-card h4 { margin-bottom:8px; }
+.bundle-card .price { color:var(--accent); font-weight:700; font-size:1.2rem; }
+.bundle-card .badge { display:inline-block; background:#dcfce7; color:#166534; padding:2px 10px; border-radius:12px; font-size:0.75rem; margin-top:8px; }
+
+/* CTA Section */
+.cta-section { background:linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%); color:#fff; text-align:center; padding:60px 20px; }
+.cta-section h2 { font-size:1.8rem; margin-bottom:16px; }
+.cta-section p { opacity:0.9; margin-bottom:24px; }
+.cta-section a { display:inline-block; background:#fff; color:var(--primary); padding:14px 32px; border-radius:8px; text-decoration:none; font-weight:600; }
+
+/* Footer */
+footer { text-align:center; padding:30px 20px; color:var(--muted); font-size:0.85rem; }
+
+@media (max-width:640px) {
+  .hero h1 { font-size:1.8rem; }
+  .grid { grid-template-columns:1fr; }
+  .stats { gap:20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🛠️ AI工具箱</h1>
+  <p>6款AI工具 + 7个技能包 + 定制开发服务<br>让AI替你干活，你负责数钱</p>
+  <a href="#products" class="cta">查看全部产品 ↓</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="num">6</div><div class="label">SaaS产品</div></div>
+  <div class="stat"><div class="num">7</div><div class="label">技能包</div></div>
+  <div class="stat"><div class="num">50+</div><div class="label">AI技能</div></div>
+  <div class="stat"><div class="num">¥0</div><div class="label">启动成本</div></div>
+</div>
+
+<div class="products" id="products">
+  <h2>📦 AI SaaS 产品</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>AI智能接待员</h3>
+      <p>微信自动接待客户，识别意图（预约/询价/投诉），自动报价和预约管理。适合修车店、宠物医院、美容美发等本地服务行业。</p>
+      <span class="tag">微信接入</span><span class="tag">自动报价</span><span class="tag">预约管理</span>
+      <div class="price">¥200-500/月/门店</div>
+      <a class="demo" href="https://ai-receptionist-gilt-ten.vercel.app" target="_blank">在线演示 →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">💰</div>
+      <h3>催催通</h3>
+      <p>AI智能收款助手。自动催款邮件、AI生成递进式催款文案（友好→正式→严肃）、回款追踪、统计看板。</p>
+      <span class="tag">自动催款</span><span class="tag">AI文案</span><span class="tag">回款追踪</span>
+      <div class="price">免费使用</div>
+      <a class="demo" href="https://cuicuitong.vercel.app" target="_blank">在线演示 →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h3>合规Forge</h3>
+      <p>企业合规文档自动生成器。APP隐私政策、个人信息保护合规检查、DPIA报告生成，一键搞定。</p>
+      <span class="tag">PIPL合规</span><span class="tag">隐私政策</span><span class="tag">DPIA</span>
+      <div class="price">¥99/次起</div>
+      <a class="demo" href="https://compliance-forge-iota.vercel.app" target="_blank">在线演示 →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">💲</div>
+      <h3>PricePrompter Cloud</h3>
+      <p>AI成本优化工具。智能路由选择性价比最优模型、语义缓存降低重复调用成本、实时成本仪表板。</p>
+      <span class="tag">成本优化</span><span class="tag">智能路由</span><span class="tag">语义缓存</span>
+      <div class="price">省30-60% API成本</div>
+      <a class="demo" href="https://priceprompter-cloud.vercel.app" target="_blank">在线演示 →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">🐾</div>
+      <h3>VetClaw</h3>
+      <p>宠物医院AI管理系统。客户管理、宠物病历、疫苗提醒、AI诊断辅助、药品库存管理。</p>
+      <span class="tag">宠物医院</span><span class="tag">病历管理</span><span class="tag">AI诊断</span>
+      <div class="price">¥299/月起</div>
+      <a class="demo" href="https://vetclaw.vercel.app" target="_blank">在线演示 →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">📋</div>
+      <h3>LegalConsult AI</h3>
+      <p>AI法律咨询助手。合同审查、法律问答、诉讼风险评估、合规检查，50个法律AI技能一站式服务。</p>
+      <span class="tag">合同审查</span><span class="tag">法律问答</span><span class="tag">50+技能</span>
+      <div class="price">¥199/月起</div>
+      <a class="demo" href="https://legal-consult-ai.vercel.app" target="_blank">在线演示 →</a>
+    </div>
+
+  </div>
+</div>
+
+<div class="services">
+  <h2>🛠️ 定制开发 & 内容服务</h2>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <h3>🎯 AI定制工具开发</h3>
+      <ul>
+        <li>把你的想法变成工具，24小时交付</li>
+        <li>个人效率工具 / 小企业管理 / 数据处理</li>
+        <li>完整源代码 + 文档 + 使用说明</li>
+      </ul>
+      <div class="price-range">¥2,000-50,000/个</div>
+    </div>
+    <div class="svc-card">
+      <h3>✍️ AI内容生产Agency</h3>
+      <ul>
+        <li>公众号/知乎/小红书 全平台内容代运营</li>
+        <li>AI生成+人工润色，100%去AI痕迹</li>
+        <li>选题策划 → 写作 → 排版 → 发布一条龙</li>
+      </ul>
+      <div class="price-range">¥5,000-15,000/月</div>
+    </div>
+    <div class="svc-card">
+      <h3>🔧 定制AI接待方案</h3>
+      <ul>
+        <li>针对你的行业定制AI接待流程</li>
+        <li>企业微信/微信公众号/小程序接入</li>
+        <li>训练专属知识库，准确回答业务问题</li>
+      </ul>
+      <div class="price-range">¥3,000-20,000/套</div>
+    </div>
+  </div>
+</div>
+
+<div class="bundles">
+  <h2>📦 OpenClaw 技能包</h2>
+  <p class="subtitle">在 ClawHub 一键安装，立即拥有AI超能力</p>
+  <div class="bundle-grid">
+    <div class="bundle-card">
+      <div class="emoji">📧</div>
+      <h4>AI秘书套装</h4>
+      <div class="price">¥99</div>
+      <div class="badge">ClawHub已上架</div>
+    </div>
+    <div class="bundle-card">
+      <div class="emoji">✍️</div>
+      <h4>内容创作套装</h4>
+      <div class="price">¥149</div>
+      <div class="badge">ClawHub已上架</div>
+    </div>
+    <div class="bundle-card">
+      <div class="emoji">🛒</div>
+      <h4>电商运营套装</h4>
+      <div class="price">¥199</div>
+      <div class="badge">ClawHub已上架</div>
+    </div>
+    <div class="bundle-card">
+      <div class="emoji">⚡</div>
+      <h4>开发者效率套装</h4>
+      <div class="price">¥149</div>
+      <div class="badge">ClawHub已上架</div>
+    </div>
+    <div class="bundle-card">
+      <div class="emoji">🐾</div>
+      <h4>VetClaw兽医套装</h4>
+      <div class="price">¥149</div>
+      <div class="badge">ClawHub已上架</div>
+    </div>
+    <div class="bundle-card">
+      <div class="emoji">💬</div>
+      <h4>法律咨询套装</h4>
+      <div class="price">¥149</div>
+      <div class="badge">ClawHub已上架</div>
+    </div>
+    <div class="bundle-card">
+      <div class="icon" style="font-size:2.5rem">⚖️</div>
+      <h4>法律合规套装</h4>
+      <div class="price">¥299</div>
+      <div class="badge">50个技能 · ClawHub已上架</div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <h2>💬 想聊聊合作？</h2>
+  <p>无论是工具定制、内容代运营还是技能包咨询，随时联系我</p>
+  <a href="https://github.com/DMNO1" target="_blank">GitHub: DMNO1 →</a>
+</div>
+
+<footer>
+  <p>🛠️ AI工具箱 — 用AI赚钱的全套方案 · 所有产品均可免费试用</p>
+</footer>
+
+</body>
+</html>
